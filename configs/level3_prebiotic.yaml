@@ -1,0 +1,29 @@
+# Level 3: Prebiotic Discovery
+model:
+  latent_dim: 256
+  condition_dim: 6
+  hidden_dim: 512
+  n_diffusion_steps: 1000
+  max_atoms: 50
+
+training:
+  lr: 2e-4
+  weight_decay: 1e-5
+  batch_size: 64
+  max_steps: 300000
+  warmup_steps: 5000
+  gradient_clip: 1.0
+
+loss:
+  noise_weight: 1.0
+  property_weight: 0.1
+  vlb_weight: 0.01
+
+data:
+  # Uses synthetic generation + known prebiotic molecules
+  regions: ["Sgr B2", "IRAS 16293-2422", "Orion KL", "TMC-1"]
+  n_synthetic_per_region: 50000
+
+logging:
+  project: "astrochem-net-level3"
+  tags: ["prebiotic", "diffusion", "level3"]

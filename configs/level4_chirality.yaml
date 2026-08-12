@@ -1,0 +1,55 @@
+# Level 4: Chirality Origin Prediction (Award-Winning)
+model:
+  mol_descriptor_dim: 20
+  stellar_param_dim: 6
+  grain_param_dim: 5
+  cloud_param_dim: 7
+  auto_param_dim: 4
+  hidden_dim: 512
+  n_mechanisms: 5
+
+training:
+  lr: 1e-4
+  weight_decay: 1e-5
+  batch_size: 128
+  max_steps: 200000
+  warmup_steps: 2000
+  gradient_clip: 1.0
+
+loss:
+  ee_weight: 1.0
+  mechanism_weight: 0.5
+  physics_weight: 0.3
+  consistency_weight: 0.2
+
+data:
+  train_path: "data/chirality_train.h5"
+  val_path: "data/chirality_val.h5"
+  # Also generates synthetic data from physics models
+  n_synthetic: 100000
+  molecules:
+    - "alanine"
+    - "valine"
+    - "leucine"
+    - "isoleucine"
+    - "threonine"
+    - "serine"
+    - "glyceraldehyde"
+    - "lactic_acid"
+    - "mandelic_acid"
+  regions:
+    - "IRAS 16293-2422"
+    - "Sgr B2"
+    - "Orion KL"
+    - "TMC-1"
+    - "L1544"
+
+logging:
+  project: "astrochem-net-level4"
+  tags: ["chirality", "homochirality", "origins-of-life", "level4", "award-candidate"]
+
+# Physics constraints
+physics:
+  pved_scale: 1e-20  # eV
+  weak_force_max_ee: 1e-15
+  require_sign_consistency: true

@@ -1,0 +1,32 @@
+# Level 2: Formation Pathways
+model:
+  molecule_encoder_dim: 256
+  condition_dim: 6
+  hidden_dim: 512
+  n_heads: 8
+  n_encoder_layers: 4
+  n_decoder_layers: 6
+  max_pathway_steps: 10
+
+training:
+  lr: 5e-5
+  weight_decay: 1e-5
+  batch_size: 16
+  max_steps: 150000
+  warmup_steps: 1500
+  gradient_clip: 1.0
+
+loss:
+  rate_weight: 1.0
+  step_weight: 1.0
+  stop_weight: 0.5
+  type_weight: 0.5
+
+data:
+  train_path: "data/pathways_train.h5"
+  val_path: "data/pathways_val.h5"
+  num_workers: 4
+
+logging:
+  project: "astrochem-net-level2"
+  tags: ["pathways", "level2"]
